@@ -11,6 +11,7 @@ import * as Drawer from '@fluentui/react-headless-components-preview/drawer';
 import * as Field from '@fluentui/react-headless-components-preview/field';
 import * as Input from '@fluentui/react-headless-components-preview/input';
 import * as Link from '@fluentui/react-headless-components-preview/link';
+import * as Menu from '@fluentui/react-headless-components-preview/menu';
 import * as MessageBar from '@fluentui/react-headless-components-preview/message-bar';
 import * as ProgressBar from '@fluentui/react-headless-components-preview/progress-bar';
 import * as Popover from '@fluentui/react-headless-components-preview/popover';
@@ -45,6 +46,7 @@ console.log({
   Field,
   Input,
   Link,
+  Menu,
   MessageBar,
   ProgressBar,
   Popover,
