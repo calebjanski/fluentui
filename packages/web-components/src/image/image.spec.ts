@@ -6,7 +6,7 @@ test.describe('Image', () => {
   test.use({
     tagName: 'fluent-image',
     innerHTML: /* html */ `
-      <img alt="Short image description" src="/public/300x100.png" />
+      <img alt="Short image description" src="/300x100.png" />
     `,
   });
 
