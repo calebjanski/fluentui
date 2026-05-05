@@ -50,7 +50,11 @@ export class BaseMenuList extends FASTElement {
   public connectedCallback(): void {
     super.connectedCallback();
 
-    this.slot = this.slot || this.isNestedMenu() ? 'submenu' : '';
+    if (!this.slot) {
+      if (this.isNestedMenu()) {
+        this.slot = 'submenu';
+      }
+    }
 
     Updates.enqueue(() => {
       // wait until children have had a chance to

@@ -219,6 +219,8 @@ test.describe('Anchor Button', () => {
     await newPage.waitForURL(expectedUrl.toString());
 
     await expect(newPage).toHaveURL(expectedUrl.toString());
+
+    await newPage.close();
   });
 
   test('should navigate to the provided url when `Enter` is pressed via keyboard', async ({ fastPage, page }) => {
@@ -259,5 +261,7 @@ test.describe('Anchor Button', () => {
     const url = new URL(newPage.url());
 
     expect(url.hash).toBe(hrefAttr);
+
+    await newPage.close();
   });
 });

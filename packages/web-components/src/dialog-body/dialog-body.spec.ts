@@ -4,7 +4,6 @@ test.describe('DialogBody', () => {
   test.use({
     tagName: 'fluent-dialog-body',
     innerHTML: /* html */ `Dialog Body`,
-    ssr: true,
   });
 
   test('should create with `document.createElement()`', async ({ page, fastPage }) => {

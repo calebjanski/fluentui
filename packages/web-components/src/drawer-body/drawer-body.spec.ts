@@ -4,7 +4,6 @@ test.describe('DrawerBody', () => {
   test.use({
     tagName: 'fluent-drawer-body',
     innerHTML: 'Drawer Body',
-    ssr: true,
   });
 
   test('should create with `document.createElement()`', async ({ page, fastPage }) => {
