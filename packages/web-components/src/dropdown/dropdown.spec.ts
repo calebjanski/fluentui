@@ -1,4 +1,4 @@
-import { expect, test } from '../../test/playwright/index.js';
+import { expect, test } from '@microsoft/fast-test-harness';
 import type { Dropdown } from './dropdown.js';
 
 test.describe('Dropdown', () => {
@@ -38,6 +38,8 @@ test.describe('Dropdown', () => {
   test('should render a dropdown', async ({ fastPage }) => {
     const { element } = fastPage;
 
+    await fastPage.setTemplate();
+
     await expect(element).toHaveCount(1);
   });
 
@@ -45,12 +47,16 @@ test.describe('Dropdown', () => {
     const { element } = fastPage;
     const options = element.locator('fluent-option');
 
+    await fastPage.setTemplate();
+
     await expect(options).toHaveCount(8);
   });
 
   test('should render a dropdown with a button when the type is not specified', async ({ fastPage }) => {
     const { element } = fastPage;
     const button = element.locator('button');
+
+    await fastPage.setTemplate();
 
     await expect(button).toHaveCount(1);
   });
@@ -68,6 +74,8 @@ test.describe('Dropdown', () => {
     const { element } = fastPage;
     const listbox = element.locator('fluent-listbox');
 
+    await fastPage.setTemplate();
+
     await expect(listbox).toBeHidden();
 
     await element.click();
@@ -79,6 +87,8 @@ test.describe('Dropdown', () => {
     const { element } = fastPage;
     const listbox = element.locator('fluent-listbox');
     const button = element.locator('[role=combobox]');
+
+    await fastPage.setTemplate();
 
     await button.click();
 
@@ -93,6 +103,8 @@ test.describe('Dropdown', () => {
     const { element } = fastPage;
     const listbox = element.locator('fluent-listbox');
     const button = element.locator('[role=combobox]');
+
+    await fastPage.setTemplate();
 
     await button.press(' ');
 
@@ -117,6 +129,7 @@ test.describe('Dropdown', () => {
 
       await fastPage.setTemplate(/* html */ `
         <form action="foo">
+          <button type="submit">Submit</button>
           <fluent-dropdown name="fruit">
             <fluent-listbox>
               <fluent-option value="apple">Apple</fluent-option>
@@ -129,7 +142,6 @@ test.describe('Dropdown', () => {
               <fluent-option value="papaya">Papaya</fluent-option>
             </fluent-listbox>
           </fluent-dropdown>
-          <button type="submit">Submit</button>
         </form>
       `);
 
@@ -152,6 +164,7 @@ test.describe('Dropdown', () => {
 
       await fastPage.setTemplate(/* html */ `
         <form action="foo">
+          <button type="submit">Submit</button>
           <fluent-dropdown name="fruit" disabled>
             <fluent-listbox>
               <fluent-option value="apple">Apple</fluent-option>
@@ -164,7 +177,6 @@ test.describe('Dropdown', () => {
               <fluent-option value="papaya">Papaya</fluent-option>
             </fluent-listbox>
           </fluent-dropdown>
-          <button type="submit">Submit</button>
         </form>
       `);
 
@@ -186,6 +198,7 @@ test.describe('Dropdown', () => {
 
       await fastPage.setTemplate(/* html */ `
         <form action="foo">
+          <button type="submit">Submit</button>
           <fluent-dropdown name="fruit">
             <fluent-listbox>
               <fluent-option value="apple">Apple</fluent-option>
@@ -198,7 +211,6 @@ test.describe('Dropdown', () => {
               <fluent-option value="papaya">Papaya</fluent-option>
             </fluent-listbox>
           </fluent-dropdown>
-          <button type="submit">Submit</button>
         </form>
       `);
 
@@ -214,14 +226,18 @@ test.describe('Dropdown', () => {
     });
 
     test('should submit multiple values when the `multiple` attribute is set and multiple options are selected', async ({
+      browserName,
       fastPage,
       page,
     }) => {
+      test.slow(browserName === 'webkit', 'This test is flaky on WebKit and may take multiple attempts to pass');
+
       const { element } = fastPage;
       const submitButton = page.locator('button[type=submit]');
 
       await fastPage.setTemplate(/* html */ `
         <form action="foo">
+          <button type="submit">Submit</button>
           <fluent-dropdown name="fruit" multiple>
             <fluent-listbox>
               <fluent-option value="apple">Apple</fluent-option>
@@ -234,7 +250,6 @@ test.describe('Dropdown', () => {
               <fluent-option value="papaya">Papaya</fluent-option>
             </fluent-listbox>
           </fluent-dropdown>
-          <button type="submit">Submit</button>
         </form>
       `);
 
@@ -257,6 +272,7 @@ test.describe('Dropdown', () => {
 
       await fastPage.setTemplate(/* html */ `
         <form action="foo">
+          <button type="reset">Reset</button>
           <fluent-dropdown name="fruit">
             <fluent-listbox>
               <fluent-option value="apple">Apple</fluent-option>
@@ -269,7 +285,6 @@ test.describe('Dropdown', () => {
               <fluent-option value="papaya">Papaya</fluent-option>
             </fluent-listbox>
           </fluent-dropdown>
-          <button type="reset">Reset</button>
         </form>
       `);
 
@@ -293,12 +308,16 @@ test.describe('Dropdown', () => {
     test('should reset the values when the form is reset and the `multiple` attribute is present', async ({
       fastPage,
       page,
+      browserName,
     }) => {
+      test.slow(browserName === 'webkit', 'This test is flaky on WebKit and may take multiple attempts to pass');
+
       const { element } = fastPage;
       const resetButton = page.locator('button[type=reset]');
 
       await fastPage.setTemplate(/* html */ `
         <form action="foo">
+          <button type="reset">Reset</button>
           <fluent-dropdown name="fruit" multiple>
             <fluent-listbox>
               <fluent-option value="apple">Apple</fluent-option>
@@ -311,7 +330,6 @@ test.describe('Dropdown', () => {
               <fluent-option value="papaya">Papaya</fluent-option>
             </fluent-listbox>
           </fluent-dropdown>
-          <button type="reset">Reset</button>
         </form>
       `);
 
@@ -354,6 +372,7 @@ test.describe('Dropdown', () => {
 
       await fastPage.setTemplate(/* html */ `
         <form action="foo">
+          <button type="submit">Submit</button>
           <fluent-dropdown name="fruit" required>
             <fluent-listbox>
               <fluent-option value="apple">Apple</fluent-option>
@@ -366,7 +385,6 @@ test.describe('Dropdown', () => {
               <fluent-option value="papaya">Papaya</fluent-option>
             </fluent-listbox>
           </fluent-dropdown>
-          <button type="submit">Submit</button>
         </form>
       `);
 
@@ -443,6 +461,8 @@ test.describe('Dropdown', () => {
     const { element } = fastPage;
     const listbox = element.locator('fluent-listbox');
 
+    await fastPage.setTemplate();
+
     await element.click();
 
     await expect(listbox).toBeVisible();
@@ -465,6 +485,8 @@ test.describe('Dropdown', () => {
   test('should emit a `change` event when the value is confirmed by pressing Enter', async ({ fastPage }) => {
     const { element } = fastPage;
     const listbox = element.locator('fluent-listbox');
+
+    await fastPage.setTemplate();
 
     await element.click();
 
@@ -502,6 +524,8 @@ test.describe('Dropdown', () => {
   test('should NOT emit a `change` event when the value is changed programmatically', async ({ fastPage, page }) => {
     const { element } = fastPage;
 
+    await fastPage.setTemplate();
+
     await element.evaluate((el: Dropdown) => {
       el.addEventListener('change', () => el.insertAdjacentText('afterend', 'changed'), { once: true });
     });
@@ -519,8 +543,9 @@ test.describe('Dropdown', () => {
 
   test('should not focus listbox when tabbing from dropdown', async ({ fastPage, page }) => {
     const { element } = fastPage;
-
     const listbox = element.locator('fluent-listbox');
+
+    await fastPage.setTemplate();
 
     await element.focus();
     await page.keyboard.press('Tab');

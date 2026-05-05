@@ -1,5 +1,5 @@
 import type { Locator } from '@playwright/test';
-import { expect, test } from '../../test/playwright/index.js';
+import { expect, test } from '@microsoft/fast-test-harness';
 import type { Dialog } from './dialog.js';
 
 test.describe('Dialog', () => {
@@ -40,6 +40,8 @@ test.describe('Dialog', () => {
     const { element } = fastPage;
     const content = element.locator('#content');
 
+    await fastPage.setTemplate();
+
     await test.step('should show the dialog content when the dialog is shown', async () => {
       await expect(content).toBeHidden();
 
@@ -65,6 +67,8 @@ test.describe('Dialog', () => {
   }) => {
     const { element } = fastPage;
     const content = element.locator('#content');
+
+    await fastPage.setTemplate();
 
     await element.evaluate((node: Dialog) => {
       node.show();
@@ -116,6 +120,8 @@ test.describe('Dialog', () => {
     const { element } = fastPage;
     const content = element.locator('#content');
 
+    await fastPage.setTemplate();
+
     await element.evaluate((node: Dialog) => {
       node.setAttribute('type', 'alert');
       node.show();
@@ -138,6 +144,8 @@ test.describe('Dialog', () => {
   }) => {
     const { element } = fastPage;
     const content = element.locator('#content');
+
+    await fastPage.setTemplate();
 
     await element.evaluate((node: Dialog) => {
       node.show();
@@ -292,6 +300,8 @@ test.describe('Dialog', () => {
     const { element } = fastPage;
     const dialog = element.locator('dialog');
 
+    await fastPage.setTemplate();
+
     await expect(dialog).not.toHaveAttribute('aria-labelledby');
 
     await element.evaluate(node => {
@@ -307,6 +317,8 @@ test.describe('Dialog', () => {
     const { element } = fastPage;
     const dialog = element.locator('dialog');
 
+    await fastPage.setTemplate();
+
     await expect(dialog).not.toHaveAttribute('aria-describedby');
 
     await element.evaluate(node => {
@@ -321,6 +333,8 @@ test.describe('Dialog', () => {
   }) => {
     const { element } = fastPage;
     const dialog = element.locator('dialog');
+
+    await fastPage.setTemplate();
 
     await expect(dialog).not.toHaveAttribute('aria-label');
 

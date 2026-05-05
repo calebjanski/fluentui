@@ -1,4 +1,4 @@
-import { expect, test } from '../../test/playwright/index.js';
+import { expect, test } from '@microsoft/fast-test-harness';
 import type { MenuItem } from '../menu-item/menu-item.js';
 import { MenuItemRole } from '../menu-item/menu-item.options.js';
 
@@ -33,12 +33,16 @@ test.describe('MenuList', () => {
   test('should have a role of `menu`', async ({ fastPage }) => {
     const { element } = fastPage;
 
+    await fastPage.setTemplate();
+
     await expect(element).toHaveJSProperty('elementInternals.role', 'menu');
   });
 
   test('should set `tabindex` of the first focusable menu item to 0', async ({ fastPage }) => {
     const { element } = fastPage;
     const menuItems = element.locator('fluent-menu-item');
+
+    await fastPage.setTemplate();
 
     await expect(menuItems.first()).toHaveAttribute('tabindex', '0');
   });
@@ -61,6 +65,8 @@ test.describe('MenuList', () => {
   test('should focus on first menu item when `focus()` is called', async ({ fastPage }) => {
     const { element } = fastPage;
     const firstItem = element.locator('fluent-menu-item').first();
+
+    await fastPage.setTemplate();
 
     await expect(firstItem).toHaveAttribute('tabindex', '0');
 
@@ -310,6 +316,8 @@ test.describe('MenuList', () => {
     const { element } = fastPage;
     const menuItems = element.locator('fluent-menu-item');
 
+    await fastPage.setTemplate();
+
     await element.evaluate(node => {
       node.focus();
     });
@@ -404,6 +412,8 @@ test.describe('MenuList', () => {
   }) => {
     const { element } = fastPage;
     const menuItems = element.locator('fluent-menu-item');
+
+    await fastPage.setTemplate();
 
     for (const item of await menuItems.all()) {
       await expect(item).toHaveAttribute('data-indent', '0');
@@ -553,6 +563,8 @@ test.describe('MenuList', () => {
   }) => {
     const { element } = fastPage;
     const menuItems = element.locator('fluent-menu-item');
+
+    await fastPage.setTemplate();
 
     await test.step('all plain menuitems should start with data-indent 0', async () => {
       for (const item of await menuItems.all()) {

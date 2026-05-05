@@ -1,11 +1,10 @@
-import { expect, test } from '../../test/playwright/index.js';
+import { expect, test } from '@microsoft/fast-test-harness';
 import type { Checkbox } from './checkbox.js';
 import { CheckboxShape, CheckboxSize } from './checkbox.options.js';
 
 test.describe('Checkbox', () => {
   test.use({
     tagName: 'fluent-checkbox',
-    waitFor: ['fluent-button'],
   });
 
   test('should create with document.createElement()', async ({ page, fastPage }) => {
@@ -25,11 +24,17 @@ test.describe('Checkbox', () => {
   });
 
   test('should have a role of `checkbox`', async ({ fastPage }) => {
-    await expect(fastPage.element).toHaveJSProperty('elementInternals.role', 'checkbox');
+    const { element } = fastPage;
+
+    await fastPage.setTemplate();
+
+    await expect(element).toHaveJSProperty('elementInternals.role', 'checkbox');
   });
 
   test('should initialize to the initial value if no value property is set', async ({ fastPage }) => {
     const { element } = fastPage;
+
+    await fastPage.setTemplate();
 
     await expect(element).toHaveJSProperty('value', 'on');
   });
@@ -55,9 +60,11 @@ test.describe('Checkbox', () => {
   test('should set the `size` property to match the `size` attribute', async ({ fastPage }) => {
     const { element } = fastPage;
 
+    await fastPage.setTemplate();
+
     for (const size of Object.values(CheckboxSize)) {
       await test.step(`should set the \`size\` property to "${size}"`, async () => {
-        await fastPage.setTemplate({ attributes: { size: size } });
+        await fastPage.updateTemplate(element, { attributes: { size: size } });
 
         await expect(element).toHaveJSProperty('size', size);
 
@@ -68,6 +75,8 @@ test.describe('Checkbox', () => {
 
   test('should set the `ariaChecked` property equal to the `checked` property', async ({ fastPage }) => {
     const { element } = fastPage;
+
+    await fastPage.setTemplate();
 
     await expect(element).toHaveJSProperty('elementInternals.ariaChecked', 'false');
 
@@ -81,6 +90,8 @@ test.describe('Checkbox', () => {
   test('should NOT set a default `aria-required` value when `required` is not defined', async ({ fastPage }) => {
     const { element } = fastPage;
 
+    await fastPage.setTemplate();
+
     await expect(element).not.toHaveAttribute('required');
 
     await expect(element).not.toHaveAttribute('aria-required');
@@ -88,6 +99,8 @@ test.describe('Checkbox', () => {
 
   test('should be focusable by default', async ({ fastPage }) => {
     const { element } = fastPage;
+
+    await fastPage.setTemplate();
 
     await element.focus();
 
@@ -109,6 +122,8 @@ test.describe('Checkbox', () => {
   }) => {
     const { element } = fastPage;
 
+    await fastPage.setTemplate();
+
     await element.evaluate((node: Checkbox) => {
       node.indeterminate = true;
     });
@@ -124,6 +139,8 @@ test.describe('Checkbox', () => {
 
   test('should set `indeterminate` to false when the `checked` state changes via click', async ({ fastPage }) => {
     const { element } = fastPage;
+
+    await fastPage.setTemplate();
 
     await element.evaluate((node: Checkbox) => {
       node.indeterminate = true;
@@ -192,6 +209,8 @@ test.describe('Checkbox', () => {
 
     const expectedValue = 'foobar';
 
+    await fastPage.setTemplate();
+
     await element.evaluate((node: Checkbox, expectedValue) => {
       node.setAttribute('value', expectedValue);
     }, expectedValue);
@@ -221,8 +240,9 @@ test.describe('Checkbox', () => {
     const { element } = fastPage;
 
     await fastPage.setTemplate(/* html */ `
-      <form>
-        <fluent-checkbox required></fluent-checkbox>
+      <form action="#">
+        <fluent-checkbox name="checkbox" required></fluent-checkbox>
+        <button type="submit">submit</button>
       </form>
     `);
 
@@ -373,13 +393,13 @@ test.describe('Checkbox', () => {
     page,
   }) => {
     const { element } = fastPage;
-    const submitButton = page.locator('fluent-button');
+    const submitButton = page.locator('button');
 
     await fastPage.setTemplate(/* html */ `
       <form>
         <label for="checkbox">Checkbox</label>
         <fluent-checkbox required name="checkbox" id="checkbox"></fluent-checkbox>
-        <fluent-button type="submit">submit</fluent-button>
+        <button type="submit">submit</button>
       </form>
     `);
 

@@ -1,7 +1,9 @@
-import { expect, test } from '../../test/playwright/index.js';
+import { expect, test } from '@microsoft/fast-test-harness';
 
 test.describe('Tab', () => {
-  test.use({ tagName: 'fluent-tab' });
+  test.use({
+    tagName: 'fluent-tab',
+  });
 
   test('should create with document.createElement()', async ({ page, fastPage }) => {
     await fastPage.setTemplate('');

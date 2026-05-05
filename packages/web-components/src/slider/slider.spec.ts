@@ -1,4 +1,4 @@
-import { expect, test } from '../../test/playwright/index.js';
+import { expect, test } from '@microsoft/fast-test-harness';
 import type { Slider } from './slider.js';
 import { SliderSize } from './slider.options.js';
 
@@ -13,8 +13,6 @@ test.describe('Slider', () => {
   test.use({
     tagName: 'fluent-slider',
   });
-
-  // Foundation tests
 
   test('should create with document.createElement()', async ({ page, fastPage }) => {
     await fastPage.setTemplate();
@@ -35,6 +33,8 @@ test.describe('Slider', () => {
   test('should have a default role of `slider`', async ({ fastPage }) => {
     const { element } = fastPage;
 
+    await fastPage.setTemplate();
+
     await expect(element).toHaveJSProperty('elementInternals.role', 'slider');
   });
 
@@ -42,6 +42,8 @@ test.describe('Slider', () => {
     fastPage,
   }) => {
     const { element } = fastPage;
+
+    await fastPage.setTemplate();
 
     await expect(element).toHaveJSProperty('min', '');
 
@@ -69,6 +71,8 @@ test.describe('Slider', () => {
   test('should set a `tabindex` of 0', async ({ fastPage }) => {
     const { element } = fastPage;
 
+    await fastPage.setTemplate();
+
     await expect(element).toHaveAttribute('tabindex', '0');
   });
 
@@ -77,11 +81,15 @@ test.describe('Slider', () => {
   }) => {
     const { element } = fastPage;
 
+    await fastPage.setTemplate();
+
     await expect(element).toHaveJSProperty('elementInternals.ariaOrientation', 'horizontal');
   });
 
   test('should initialize to the initial value if no value property is set', async ({ fastPage }) => {
     const { element } = fastPage;
+
+    await fastPage.setTemplate();
 
     await expect(element).toHaveJSProperty('value', '50');
   });
@@ -90,6 +98,8 @@ test.describe('Slider', () => {
     fastPage,
   }) => {
     const { element } = fastPage;
+
+    await fastPage.setTemplate();
 
     await expect(element).toHaveJSProperty('elementInternals.ariaDisabled', 'false');
   });
@@ -104,6 +114,8 @@ test.describe('Slider', () => {
 
   test('should set the `elementInternals.ariaDisabled` when `disabled` property is true', async ({ fastPage }) => {
     const { element } = fastPage;
+
+    await fastPage.setTemplate();
 
     await expect(element).toHaveJSProperty('elementInternals.ariaDisabled', 'false');
 
@@ -219,6 +231,8 @@ test.describe('Slider', () => {
     test('should allow setting value with number', async ({ fastPage }) => {
       const { element } = fastPage;
 
+      await fastPage.setTemplate();
+
       await element.evaluate((node: Slider) => {
         node.valueAsNumber = 8;
       });
@@ -239,6 +253,8 @@ test.describe('Slider', () => {
     fastPage,
   }) => {
     const { element } = fastPage;
+
+    await fastPage.setTemplate();
 
     await element.evaluate((node: Slider) => {
       node.valueTextFormatter = () => 'Seventy Five Years';
@@ -452,6 +468,8 @@ test.describe('Slider', () => {
   test('should initialize to the provided value attribute when set post-connection', async ({ fastPage }) => {
     const { element } = fastPage;
 
+    await fastPage.setTemplate();
+
     await element.evaluate((node: Slider) => {
       node.setAttribute('value', '3');
     });
@@ -580,6 +598,8 @@ test.describe('Slider', () => {
     test('should emit `change` event when `value` property changed', async ({ fastPage }) => {
       const { element } = fastPage;
 
+      await fastPage.setTemplate();
+
       const wasChanged = element.evaluate(
         node => new Promise(resolve => node.addEventListener('change', () => resolve(true))),
       );
@@ -593,6 +613,8 @@ test.describe('Slider', () => {
 
     test('should emit `change` event if the `value` attribute changed', async ({ fastPage }) => {
       const { element } = fastPage;
+
+      await fastPage.setTemplate();
 
       const wasChanged = element.evaluate(
         node => new Promise(resolve => node.addEventListener('change', () => resolve(true))),
@@ -664,6 +686,9 @@ test.describe('Slider', () => {
 
       const track = element.locator('.track');
       const thumb = element.locator('.thumb-container');
+
+      await fastPage.setTemplate();
+
       const trackBox = (await track.boundingBox()) as BoundingBox;
 
       expect(trackBox).not.toBeNull();
@@ -846,6 +871,8 @@ test.describe('Slider', () => {
   test('should allow keyboard interactions after clicking on the thumb', async ({ fastPage, page }) => {
     const { element } = fastPage;
     const thumb = element.locator('.thumb-container');
+
+    await fastPage.setTemplate();
 
     await expect(element).toHaveJSProperty('valueAsNumber', 50);
 

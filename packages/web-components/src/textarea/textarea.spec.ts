@@ -1,4 +1,4 @@
-import { expect, test } from '../../test/playwright/index.js';
+import { expect, test } from '@microsoft/fast-test-harness';
 import { TextAreaAppearance, TextAreaResize, TextAreaSize } from './textarea.options.js';
 import type { TextArea } from './textarea.js';
 
@@ -28,11 +28,15 @@ test.describe('TextArea', () => {
   test('should not have a role on element internals', async ({ fastPage }) => {
     const { element } = fastPage;
 
+    await fastPage.setTemplate();
+
     await expect(element).toHaveJSProperty('elementInternals.role', null);
   });
 
   test("should always return 'textarea' for the `type` prop", async ({ fastPage }) => {
     const { element } = fastPage;
+
+    await fastPage.setTemplate();
 
     await expect(element).toHaveJSProperty('type', 'textarea');
   });
@@ -113,9 +117,11 @@ test.describe('TextArea', () => {
     test('should set the `appearance` property to match the `appearance` attribute', async ({ fastPage }) => {
       const { element } = fastPage;
 
+      await fastPage.setTemplate();
+
       for (const appearance of Object.values(TextAreaAppearance)) {
         await test.step(appearance, async () => {
-          await fastPage.setTemplate({ attributes: { appearance } });
+          await fastPage.updateTemplate(element, { attributes: { appearance } });
 
           await expect(element).toHaveJSProperty('appearance', appearance);
 
@@ -147,35 +153,28 @@ test.describe('TextArea', () => {
       // Mock CSS.supports to simulate a browser that doesn't support `field-sizing: content` (e.g. Firefox)
       // and restore it after to avoid affecting subsequent tests
       await page.evaluate(() => {
-        const originalSupports = CSS.supports.bind(CSS);
-        (window as Window & { __originalCSSSupports?: typeof CSS.supports }).__originalCSSSupports = originalSupports;
-        CSS.supports = (property: string, value?: string) => {
-          if (property === 'field-sizing: content' || (property === 'field-sizing' && value === 'content')) {
-            return false;
-          }
-          return originalSupports(property, value as string);
-        };
+        if (CSS.supports('field-sizing: content')) {
+          const originalSupports = CSS.supports.bind(CSS);
+          (window as Window & { __originalCSSSupports?: typeof CSS.supports }).__originalCSSSupports = originalSupports;
+          CSS.supports = (property: string, value?: string) => {
+            if (property === 'field-sizing: content' || (property === 'field-sizing' && value === 'content')) {
+              return false;
+            }
+            return originalSupports(property, value as string);
+          };
+        }
       });
 
-      try {
-        await fastPage.setTemplate({ attributes: { 'auto-resize': true } });
+      await fastPage.setTemplate({ attributes: { 'auto-resize': true } });
 
-        const autoSizerIsInsideRoot = await element.evaluate((node: TextArea) => {
-          const root = node.shadowRoot?.querySelector('.root');
-          return root?.contains(node.autoSizerEl ?? null) ?? false;
-        });
+      expect(await page.evaluate("CSS.supports('field-sizing: content')")).toBe(false);
 
-        expect(autoSizerIsInsideRoot).toBe(true);
-      } finally {
-        // Restore the original CSS.supports to avoid affecting other tests
-        await page.evaluate(() => {
-          const w = window as Window & { __originalCSSSupports?: typeof CSS.supports };
-          if (w.__originalCSSSupports) {
-            CSS.supports = w.__originalCSSSupports;
-            delete w.__originalCSSSupports;
-          }
-        });
-      }
+      const autoSizerIsInsideRoot = await element.evaluate((node: TextArea) => {
+        const root = node.shadowRoot?.querySelector('.root');
+        return root?.contains(node.autoSizerEl ?? null) ?? false;
+      });
+
+      expect(autoSizerIsInsideRoot).toBe(true);
     });
 
     test('should toggle block attribute', async ({ fastPage }) => {
@@ -195,9 +194,11 @@ test.describe('TextArea', () => {
     test('should set the `resize` property to match the `resize` attribute', async ({ fastPage }) => {
       const { element } = fastPage;
 
+      await fastPage.setTemplate();
+
       for (const resize of Object.values(TextAreaResize)) {
         await test.step(resize, async () => {
-          await fastPage.setTemplate({ attributes: { resize } });
+          await fastPage.updateTemplate(element, { attributes: { resize } });
 
           await expect(element).toHaveJSProperty('resize', resize);
 
@@ -209,9 +210,11 @@ test.describe('TextArea', () => {
     test('should set the `size` property to match the `size` attribute', async ({ fastPage }) => {
       const { element } = fastPage;
 
+      await fastPage.setTemplate();
+
       for (const size of Object.values(TextAreaSize)) {
         await test.step(size, async () => {
-          await fastPage.setTemplate({ attributes: { size } });
+          await fastPage.updateTemplate(element, { attributes: { size } });
 
           await expect(element).toHaveJSProperty('size', size);
 
@@ -247,6 +250,8 @@ test.describe('TextArea', () => {
     test('should not display label if no elements assigned to the `label` slot', async ({ fastPage }) => {
       const { element } = fastPage;
       const label = element.locator('label');
+
+      await fastPage.setTemplate();
 
       await expect(label).toBeHidden();
     });
@@ -340,6 +345,8 @@ test.describe('TextArea', () => {
     test('should have `defaultValue` as empty string if no children', async ({ fastPage }) => {
       const { element } = fastPage;
 
+      await fastPage.setTemplate();
+
       await expect(element).toHaveJSProperty('defaultValue', '');
       await expect(element).toHaveJSProperty('value', '');
     });
@@ -369,6 +376,8 @@ test.describe('TextArea', () => {
     test('should have `defaultValue` as set to `defaultValue` prop', async ({ fastPage }) => {
       const { element } = fastPage;
 
+      await fastPage.setTemplate();
+
       await element.evaluate((el: TextArea) => {
         el.defaultValue = 'some text';
       });
@@ -379,6 +388,8 @@ test.describe('TextArea', () => {
 
     test('should not have `defaultValue` as set to `value` prop', async ({ fastPage }) => {
       const { element } = fastPage;
+
+      await fastPage.setTemplate();
 
       await element.evaluate((el: TextArea) => {
         el.value = 'some text';
@@ -391,6 +402,8 @@ test.describe('TextArea', () => {
     test('should have `defaultValue` as set to `innerText`', async ({ fastPage }) => {
       const { element } = fastPage;
 
+      await fastPage.setTemplate();
+
       await element.evaluate((el: TextArea) => {
         el.innerText = '  some\ntext  ';
       });
@@ -401,6 +414,8 @@ test.describe('TextArea', () => {
 
     test('should have `defaultValue` as set to `textContent`', async ({ fastPage }) => {
       const { element } = fastPage;
+
+      await fastPage.setTemplate();
 
       await element.evaluate((el: TextArea) => {
         el.textContent = '  some\ntext  ';
@@ -493,6 +508,8 @@ test.describe('TextArea', () => {
     test('should return the text length of the value with `textLength` prop', async ({ fastPage }) => {
       const { element } = fastPage;
       const control = element.locator('textarea');
+
+      await fastPage.setTemplate();
 
       await control.fill('123456\n7890 ');
 
@@ -678,6 +695,8 @@ test.describe('TextArea', () => {
         firefox: 'Please shorten this text to 7 characters or less (you are currently using 8 characters).',
         webkit: 'Use no more than 7 characters',
       };
+
+      await fastPage.setTemplate();
 
       await control.fill('12345678');
 

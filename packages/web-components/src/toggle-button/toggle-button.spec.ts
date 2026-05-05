@@ -1,7 +1,10 @@
-import { expect, test } from '../../test/playwright/index.js';
+import { expect, test } from '@microsoft/fast-test-harness';
 
 test.describe('Toggle Button', () => {
-  test.use({ tagName: 'fluent-toggle-button' });
+  test.use({
+    tagName: 'fluent-toggle-button',
+    innerHTML: 'Toggle',
+  });
 
   test('should create with document.createElement()', async ({ page, fastPage }) => {
     await fastPage.setTemplate();
@@ -22,6 +25,8 @@ test.describe('Toggle Button', () => {
   test('should have the `aria-pressed` attribute set to `false` by default', async ({ fastPage }) => {
     const { element } = fastPage;
 
+    await fastPage.setTemplate();
+
     await expect(element).toHaveJSProperty('elementInternals.ariaPressed', 'false');
   });
 
@@ -37,6 +42,8 @@ test.describe('Toggle Button', () => {
 
   test('should toggle the `pressed` attribute when clicked', async ({ fastPage }) => {
     const { element } = fastPage;
+
+    await fastPage.setTemplate();
 
     await expect(element).toHaveJSProperty('elementInternals.ariaPressed', 'false');
 

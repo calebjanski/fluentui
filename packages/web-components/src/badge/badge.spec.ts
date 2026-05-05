@@ -1,4 +1,4 @@
-import { expect, test } from '../../test/playwright/index.js';
+import { expect, test } from '@microsoft/fast-test-harness';
 import { BadgeAppearance, BadgeColor, BadgeShape, BadgeSize } from './badge.options.js';
 
 test.describe('Badge', () => {
@@ -61,27 +61,35 @@ test.describe('Badge', () => {
     });
   }
 
-  for (const size of Object.values(BadgeSize)) {
-    test(`should set the \`size\` property to \`${size}\``, async ({ fastPage }) => {
-      const { element } = fastPage;
+  test('should set the `size` property to match the `size` attribute', async ({ fastPage }) => {
+    const { element } = fastPage;
 
-      await fastPage.setTemplate({ attributes: { size } });
+    await fastPage.setTemplate();
 
-      await expect(element).toHaveAttribute('size', size);
+    for (const size of Object.values(BadgeSize)) {
+      await test.step(`should set the \`size\` property to \`${size}\``, async () => {
+        await fastPage.updateTemplate(element, { attributes: { size: `${size}` } });
 
-      await expect(element).toHaveJSProperty('size', size);
-    });
-  }
+        await expect(element).toHaveAttribute('size', `${size}`);
 
-  for (const shape of Object.values(BadgeShape)) {
-    test(`should set the \`shape\` property to \`${shape}\``, async ({ fastPage }) => {
-      const { element } = fastPage;
+        await expect(element).toHaveJSProperty('size', size);
+      });
+    }
+  });
 
-      await fastPage.setTemplate({ attributes: { shape } });
+  test('should set the `shape` property to match the `shape` attribute', async ({ fastPage }) => {
+    const { element } = fastPage;
 
-      await expect(element).toHaveAttribute('shape', shape);
+    await fastPage.setTemplate();
 
-      await expect(element).toHaveJSProperty('shape', shape);
-    });
-  }
+    for (const shape of Object.values(BadgeShape)) {
+      await test.step(`should set the \`shape\` property to \`${shape}\``, async () => {
+        await fastPage.updateTemplate(element, { attributes: { shape: `${shape}` } });
+
+        await expect(element).toHaveAttribute('shape', `${shape}`);
+
+        await expect(element).toHaveJSProperty('shape', shape);
+      });
+    }
+  });
 });

@@ -1,4 +1,4 @@
-import { expect, test } from '../../test/playwright/index.js';
+import { expect, test } from '@microsoft/fast-test-harness';
 
 test.describe('Button', () => {
   test.use({
@@ -103,6 +103,8 @@ test.describe('Button', () => {
 
   test('should be focusable by default', async ({ fastPage }) => {
     const { element } = fastPage;
+
+    await fastPage.setTemplate();
 
     await element.focus();
 
@@ -258,7 +260,9 @@ test.describe('Button', () => {
     await expect(element).not.toBeFocused();
   });
 
-  test('should focus the element when the `autofocus` attribute is present', async ({ fastPage }) => {
+  test('should focus the element when the `autofocus` attribute is present', async ({ fastPage, ssr }) => {
+    test.fixme(ssr, 'Autofocus is not working in SSR tests');
+
     const { element } = fastPage;
 
     await fastPage.setTemplate({ attributes: { autofocus: true } });

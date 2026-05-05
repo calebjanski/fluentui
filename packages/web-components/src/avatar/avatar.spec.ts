@@ -1,4 +1,4 @@
-import { expect, test } from '../../test/playwright/index.js';
+import { expect, test } from '@microsoft/fast-test-harness';
 import { AvatarAppearance, AvatarColor, AvatarSize } from './avatar.options.js';
 
 test.describe('Avatar', () => {
@@ -25,6 +25,8 @@ test.describe('Avatar', () => {
   test('should have a `role` of `img`', async ({ fastPage }) => {
     const { element } = fastPage;
 
+    await fastPage.setTemplate();
+
     await expect(element).toHaveJSProperty('elementInternals.role', 'img');
   });
 
@@ -35,18 +37,26 @@ test.describe('Avatar', () => {
     await fastPage.setTemplate({ innerHTML: `\n\n\n` });
 
     await expect(icon).toBeVisible();
+  });
 
-    await test.step('should NOT render the icon when empty elements are present in the default slot', async () => {
-      await fastPage.setTemplate({ innerHTML: `<div></div><span></span>\n\n` });
+  test('should NOT render the icon when empty elements are present in the default slot', async ({ fastPage }) => {
+    const { element } = fastPage;
+    const icon = element.locator('svg');
 
-      await expect(icon).toBeHidden();
-    });
+    await fastPage.setTemplate({ innerHTML: `<div></div><span></span>\n\n` });
 
-    await test.step('should retain comment nodes in the default slot when no name or initials are provided', async () => {
-      await fastPage.setTemplate({ innerHTML: `\n<!--hello-->\n<!--world-->\n` });
+    await expect(icon).toBeHidden();
+  });
 
-      await expect(icon).toBeVisible();
-    });
+  test('should retain comment nodes in the default slot when no name or initials are provided', async ({
+    fastPage,
+  }) => {
+    const { element } = fastPage;
+    const icon = element.locator('svg');
+
+    await fastPage.setTemplate({ innerHTML: `\n<!--hello-->\n<!--world-->\n` });
+
+    await expect(icon).toBeVisible();
   });
 
   test('When no name value is set, should render with custom initials based on the provided initials value', async ({
@@ -102,7 +112,11 @@ test.describe('Avatar', () => {
   });
 
   test('should have a data-color attribute of `neutral` when no color is provided', async ({ fastPage }) => {
-    await expect(fastPage.element).toHaveAttribute('data-color', 'neutral');
+    const { element } = fastPage;
+
+    await fastPage.setTemplate();
+
+    await expect(element).toHaveAttribute('data-color', 'neutral');
   });
 
   test('should add a data-color attribute of `brand` when `brand is provided as the color', async ({ fastPage }) => {
@@ -124,9 +138,11 @@ test.describe('Avatar', () => {
   test('should set the `data-color` attribute to match the `color` attribute', async ({ fastPage }) => {
     const { element } = fastPage;
 
+    await fastPage.setTemplate();
+
     for (const color of Object.values(AvatarColor)) {
       await test.step(`should set the \`color\` property to \`${color}\``, async () => {
-        await fastPage.setTemplate({ attributes: { color } });
+        await fastPage.updateTemplate(element, { attributes: { color } });
 
         await expect(element).toHaveAttribute('color', color);
 
@@ -143,9 +159,11 @@ test.describe('Avatar', () => {
   test('should set the `size` property to match the `size` attribute', async ({ fastPage }) => {
     const { element } = fastPage;
 
+    await fastPage.setTemplate();
+
     for (const size of Object.values(AvatarSize)) {
       await test.step(`should set the \`size\` property to \`${size}\``, async () => {
-        await fastPage.setTemplate({ attributes: { size: `${size}` } });
+        await fastPage.updateTemplate(element, { attributes: { size: `${size}` } });
 
         await expect(element).toHaveAttribute('size', `${size}`);
 
@@ -157,9 +175,11 @@ test.describe('Avatar', () => {
   test('should set the `appearance` property to match the `appearance` attribute', async ({ fastPage }) => {
     const { element } = fastPage;
 
+    await fastPage.setTemplate();
+
     for (const appearance of Object.values(AvatarAppearance)) {
       await test.step(appearance, async () => {
-        await fastPage.setTemplate({ attributes: { appearance } });
+        await fastPage.updateTemplate(element, { attributes: { appearance } });
 
         await expect(element).toHaveJSProperty('appearance', appearance);
 
