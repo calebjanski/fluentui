@@ -6,7 +6,7 @@ test.describe('Accordion item', () => {
   test.use({
     innerHTML: 'Hello, World!',
     tagName: 'fluent-accordion-item',
-    waitFor: ['fluent-accordion-item'],
+    waitFor: ['fluent-accordion'],
   });
 
   test('should create with document.createElement()', async ({ page, fastPage }) => {
