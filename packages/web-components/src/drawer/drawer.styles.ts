@@ -88,7 +88,6 @@ export const styles = css`
     width: var(--drawer-width, 592px);
     border-radius: 0;
     padding: 0;
-    max-width: var(--drawer-width, 592px);
     box-shadow: ${shadow64};
     border: ${strokeWidthThin} solid ${colorTransparentStroke};
     background: ${colorNeutralBackground1};

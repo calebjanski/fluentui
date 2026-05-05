@@ -134,7 +134,6 @@ export const styles = css`
     line-height: inherit;
     text-decoration-line: inherit;
     text-align: inherit;
-    text-decoration-line: inherit;
     margin: 0;
   }
 `;
