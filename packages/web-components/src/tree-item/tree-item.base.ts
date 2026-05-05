@@ -146,6 +146,14 @@ export class BaseTreeItem extends FASTElement {
     this.updateChildTreeItems();
   }
 
+  connectedCallback() {
+    super.connectedCallback();
+
+    if (isTreeItem(this.parentElement)) {
+      this.slot = 'item';
+    }
+  }
+
   /**
    * Updates the childrens indent
    *
