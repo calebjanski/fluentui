@@ -168,13 +168,15 @@ test.describe('Anchor Button', () => {
   test('should navigate to the provided url when clicked', async ({ fastPage, page }) => {
     const { element } = fastPage;
 
-    const expectedUrl = '#foo';
+    const hrefAttr = '#foo';
 
-    await fastPage.setTemplate({ attributes: { href: expectedUrl } });
+    await fastPage.setTemplate({ attributes: { href: hrefAttr } });
 
     await element.click();
 
-    await expect(page).toHaveURL(expectedUrl);
+    const url = new URL(page.url());
+
+    expect(url.hash).toBe(hrefAttr);
   });
 
   test('should emit a single click event when clicked', async ({ fastPage, page }) => {
@@ -198,35 +200,41 @@ test.describe('Anchor Button', () => {
 
   test('should navigate to the provided url when clicked while pressing the `Control` key on Windows or `Meta` on Mac', async ({
     fastPage,
+    page,
     context,
   }) => {
     const { element } = fastPage;
 
-    const expectedUrl = '#foo';
+    const hrefAttr = '#foo';
 
-    await fastPage.setTemplate({ attributes: { href: expectedUrl } });
+    await fastPage.setTemplate({ attributes: { href: hrefAttr } });
 
     const newPagePromise = context.waitForEvent('page');
+    const expectedUrl = new URL(page.url());
+    expectedUrl.hash = hrefAttr;
 
     await element.click({ modifiers: ['ControlOrMeta'] });
 
     const newPage = await newPagePromise;
+    await newPage.waitForURL(expectedUrl.toString());
 
-    await expect(newPage).toHaveURL(expectedUrl);
+    await expect(newPage).toHaveURL(expectedUrl.toString());
   });
 
   test('should navigate to the provided url when `Enter` is pressed via keyboard', async ({ fastPage, page }) => {
     const { element } = fastPage;
 
-    const expectedUrl = '#foo';
+    const hrefAttr = '#foo';
 
-    await fastPage.setTemplate({ attributes: { href: expectedUrl } });
+    await fastPage.setTemplate({ attributes: { href: hrefAttr, tabindex: '0' } });
 
     await element.focus();
 
     await element.press('Enter');
 
-    await expect(page).toHaveURL(expectedUrl);
+    const url = new URL(page.url());
+
+    expect(url.hash).toBe(hrefAttr);
   });
 
   test('should navigate to the provided url when `ctrl` and `Enter` are pressed via keyboard', async ({
@@ -235,9 +243,9 @@ test.describe('Anchor Button', () => {
   }) => {
     const { element } = fastPage;
 
-    const expectedUrl = '#foo';
+    const hrefAttr = '#foo';
 
-    await fastPage.setTemplate({ attributes: { href: expectedUrl } });
+    await fastPage.setTemplate({ attributes: { href: hrefAttr } });
 
     const newPagePromise = context.waitForEvent('page');
 
@@ -248,7 +256,8 @@ test.describe('Anchor Button', () => {
     await element.press('Control+Enter');
 
     const newPage = await newPagePromise;
+    const url = new URL(newPage.url());
 
-    await expect(newPage).toHaveURL(expectedUrl);
+    expect(url.hash).toBe(hrefAttr);
   });
 });
