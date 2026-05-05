@@ -12,5 +12,5 @@ import { createSSRRenderer } from '@microsoft/fast-test-harness/ssr/render.js';
 export const { render } = createSSRRenderer({
   packageName: '@fluentui/web-components',
   tagPrefix: 'fluent',
-  themeStylesheet: '/test-theme.css',
+  themeStylesheet: '/fluent-tokens.css',
 });
