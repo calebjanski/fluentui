@@ -164,6 +164,8 @@ test.describe('Menu', () => {
     const menuList = element.locator('fluent-menu-list');
     const menuItems = element.locator('fluent-menu-item');
 
+    await fastPage.setTemplate();
+
     await menuButton.click();
 
     await expect(menuList).toBeVisible();
