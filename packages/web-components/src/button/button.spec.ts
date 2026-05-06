@@ -244,10 +244,10 @@ test.describe('Button', () => {
 
   test('should NOT receive focus when the `tabindex` is manually set to -1', async ({ fastPage, page }) => {
     const element = page.locator('fluent-button', { hasText: 'Not Focusable' });
-    const focusable = page.locator('fluent-button', { hasText: 'Recieves Focus' });
+    const focusable = page.locator('fluent-button', { hasText: 'Receives Focus' });
 
     await fastPage.setTemplate(/* html */ `
-      <fluent-button>Recieves Focus</fluent-button>
+      <fluent-button>Receives Focus</fluent-button>
       <fluent-button tabindex="-1">Not Focusable</fluent-button>
     `);
 

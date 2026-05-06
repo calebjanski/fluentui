@@ -303,11 +303,11 @@ test.describe('MenuButton', () => {
       hasText: 'Not Focusable',
     });
     const focusable = page.locator('fluent-menu-button', {
-      hasText: 'Recieves Focus',
+      hasText: 'Receives Focus',
     });
 
     await fastPage.setTemplate(/* html */ `
-      <fluent-menu-button>Recieves Focus</fluent-menu-button>
+      <fluent-menu-button>Receives Focus</fluent-menu-button>
       <fluent-menu-button tabindex="-1">Not Focusable</fluent-menu-button>
     `);
 
