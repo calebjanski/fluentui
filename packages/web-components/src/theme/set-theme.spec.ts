@@ -1,4 +1,4 @@
-import { expect, test } from '../../test/playwright/index.js';
+import { expect, test } from '@microsoft/fast-test-harness';
 
 import type { setTheme as _setTheme, Theme } from './set-theme.js';
 

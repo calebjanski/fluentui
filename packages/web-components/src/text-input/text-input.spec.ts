@@ -1,9 +1,11 @@
-import { expect, test } from '../../test/playwright/index.js';
+import { expect, test } from '@microsoft/fast-test-harness';
 import type { TextInput } from './text-input.js';
 import { ImplicitSubmissionBlockingTypes } from './text-input.options.js';
 
 test.describe('TextInput', () => {
-  test.use({ tagName: 'fluent-text-input' });
+  test.use({
+    tagName: 'fluent-text-input',
+  });
 
   test('should create with document.createElement()', async ({ page, fastPage }) => {
     await fastPage.setTemplate();
@@ -178,6 +180,8 @@ test.describe('TextInput', () => {
   test('should have an undefined `value` property when no `value` attribute is set', async ({ fastPage }) => {
     const { element } = fastPage;
 
+    await fastPage.setTemplate();
+
     await expect(element).toHaveJSProperty('value', undefined);
   });
 
@@ -207,6 +211,9 @@ test.describe('TextInput', () => {
 
   test('should initialize to the provided `value` attribute if set post-connection', async ({ fastPage }) => {
     const { element } = fastPage;
+
+    await fastPage.setTemplate();
+
     const control = element.locator('input');
 
     await element.evaluate(node => {
@@ -223,6 +230,8 @@ test.describe('TextInput', () => {
   }) => {
     const { element } = fastPage;
     const control = element.locator('input');
+
+    await fastPage.setTemplate();
 
     await control.fill('bar');
 
@@ -336,6 +345,8 @@ test.describe('TextInput', () => {
 
   test('should fire a `change` event when the internal control emits a `change` event', async ({ fastPage }) => {
     const { element } = fastPage;
+
+    await fastPage.setTemplate();
 
     const wasChanged = element.evaluate(
       node =>
@@ -538,6 +549,8 @@ test.describe('TextInput', () => {
   test('should set the `form` property to `null` when the element is not in a form', async ({ fastPage }) => {
     const { element } = fastPage;
 
+    await fastPage.setTemplate();
+
     await expect(element).toHaveJSProperty('form', null);
   });
 
@@ -692,6 +705,9 @@ test.describe('TextInput', () => {
     page,
   }) => {
     const { element } = fastPage;
+
+    await fastPage.setTemplate();
+
     const control = element.locator('input');
 
     await fastPage.setTemplate(/* html */ `
@@ -765,6 +781,8 @@ test.describe('TextInput', () => {
   test('should change the `value` property when the `current-value` attribute changes', async ({ fastPage, page }) => {
     const { element } = fastPage;
 
+    await fastPage.setTemplate();
+
     await element.evaluate(node => {
       node.setAttribute('current-value', 'foo');
     });
@@ -775,6 +793,8 @@ test.describe('TextInput', () => {
   test('should change the `value` property when the `currentValue` property changes', async ({ fastPage, page }) => {
     const { element } = fastPage;
 
+    await fastPage.setTemplate();
+
     await element.evaluate((node: TextInput) => {
       node.currentValue = 'foo';
     });
@@ -784,6 +804,8 @@ test.describe('TextInput', () => {
 
   test('should set the `current-value` attribute to match the `value` property', async ({ fastPage, page }) => {
     const { element } = fastPage;
+
+    await fastPage.setTemplate();
 
     await expect(element).not.toHaveAttribute('current-value');
 
@@ -796,6 +818,8 @@ test.describe('TextInput', () => {
 
   test('should set the `currentValue` property to match the `value` property', async ({ fastPage, page }) => {
     const { element } = fastPage;
+
+    await fastPage.setTemplate();
 
     await expect(element).toHaveJSProperty('currentValue', undefined);
 

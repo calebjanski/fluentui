@@ -1,4 +1,4 @@
-import { expect, test } from '../../test/playwright/index.js';
+import { expect, test } from '@microsoft/fast-test-harness';
 import type { TextInput } from '../text-input/text-input.js';
 import type { Field } from './field.js';
 

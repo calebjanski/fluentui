@@ -1,9 +1,12 @@
-import { expect, test } from '../../test/playwright/index.js';
+import { expect, test } from '@microsoft/fast-test-harness';
 import type { Tooltip } from './tooltip.js';
 import type { TooltipPositioningOption } from './tooltip.options.js';
 
 test.describe('Tooltip', () => {
-  test.use({ tagName: 'fluent-tooltip' });
+  test.use({
+    tagName: 'fluent-tooltip',
+    innerHTML: 'This is a tooltip',
+  });
 
   test('should create with document.createElement()', async ({ page, fastPage }) => {
     await fastPage.setTemplate();
@@ -50,6 +53,8 @@ test.describe('Tooltip', () => {
   test('should have the role set to `tooltip`', async ({ fastPage }) => {
     const { element } = fastPage;
 
+    await fastPage.setTemplate();
+
     await expect(element).toHaveJSProperty('elementInternals.role', 'tooltip');
   });
 
@@ -73,6 +78,8 @@ test.describe('Tooltip', () => {
 
   test('should not be visible by default', async ({ fastPage }) => {
     const { element } = fastPage;
+
+    await fastPage.setTemplate();
 
     await expect(element).toBeHidden();
   });

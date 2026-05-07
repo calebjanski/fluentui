@@ -1,4 +1,4 @@
-import { expect, test } from '../../test/playwright/index.js';
+import { expect, test } from '@microsoft/fast-test-harness';
 
 test.describe('Button', () => {
   test.use({
@@ -103,6 +103,8 @@ test.describe('Button', () => {
 
   test('should be focusable by default', async ({ fastPage }) => {
     const { element } = fastPage;
+
+    await fastPage.setTemplate();
 
     await element.focus();
 
@@ -242,10 +244,10 @@ test.describe('Button', () => {
 
   test('should NOT receive focus when the `tabindex` is manually set to -1', async ({ fastPage, page }) => {
     const element = page.locator('fluent-button', { hasText: 'Not Focusable' });
-    const focusable = page.locator('fluent-button', { hasText: 'Recieves Focus' });
+    const focusable = page.locator('fluent-button', { hasText: 'Receives Focus' });
 
     await fastPage.setTemplate(/* html */ `
-      <fluent-button>Recieves Focus</fluent-button>
+      <fluent-button>Receives Focus</fluent-button>
       <fluent-button tabindex="-1">Not Focusable</fluent-button>
     `);
 
@@ -258,7 +260,9 @@ test.describe('Button', () => {
     await expect(element).not.toBeFocused();
   });
 
-  test('should focus the element when the `autofocus` attribute is present', async ({ fastPage }) => {
+  test('should focus the element when the `autofocus` attribute is present', async ({ fastPage, ssr }) => {
+    test.fixme(ssr, 'Autofocus is not working in SSR tests');
+
     const { element } = fastPage;
 
     await fastPage.setTemplate({ attributes: { autofocus: true } });

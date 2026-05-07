@@ -1,4 +1,4 @@
-import { expect, test } from '../../test/playwright/index.js';
+import { expect, test } from '@microsoft/fast-test-harness';
 import type { BaseTreeItem } from './tree-item.base.js';
 
 test.describe('Tree Item', () => {

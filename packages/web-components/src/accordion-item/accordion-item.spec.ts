@@ -1,4 +1,4 @@
-import { expect, test } from '../../test/playwright/index.js';
+import { expect, test } from '@microsoft/fast-test-harness';
 import { AccordionItem } from './accordion-item.js';
 import { AccordionItemSize } from './accordion-item.options.js';
 
@@ -6,7 +6,7 @@ test.describe('Accordion item', () => {
   test.use({
     innerHTML: 'Hello, World!',
     tagName: 'fluent-accordion-item',
-    waitFor: ['fluent-accordion-item'],
+    waitFor: ['fluent-accordion'],
   });
 
   test('should create with document.createElement()', async ({ page, fastPage }) => {

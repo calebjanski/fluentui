@@ -70,7 +70,7 @@ export class ToggleButton extends Button {
    * @internal
    */
   private setPressedState(): void {
-    if (this.$fastController.isConnected) {
+    if (this.elementInternals) {
       const ariaPressed = `${this.mixed ? 'mixed' : !!this.pressed}`;
       this.elementInternals.ariaPressed = ariaPressed;
       toggleState(this.elementInternals, 'pressed', !!this.pressed || !!this.mixed);

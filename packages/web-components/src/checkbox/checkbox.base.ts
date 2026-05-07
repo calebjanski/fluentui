@@ -462,7 +462,7 @@ export class BaseCheckbox extends FASTElement {
    * @internal
    */
   public setValidity(flags?: Partial<ValidityState>, message?: string, anchor?: HTMLElement): void {
-    if (this.$fastController.isConnected) {
+    if (this.elementInternals) {
       if (this.disabled || !this.required) {
         this.elementInternals.setValidity({});
         return;

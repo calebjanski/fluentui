@@ -1,0 +1,7 @@
+{
+  "type": "none",
+  "comment": "chore: remove unused @microsoft/fast-element devDependency",
+  "packageName": "@fluentui/chart-web-components",
+  "email": "863023+radium-v@users.noreply.github.com",
+  "dependentChangeType": "none"
+}

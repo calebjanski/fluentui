@@ -22,6 +22,7 @@ export default [
         plugins: [minify()],
       },
     ],
+    context: 'window',
     plugins: [
       nodeResolve({ browser: true }),
       commonJS(),

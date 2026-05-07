@@ -1,4 +1,4 @@
-import { expect, test } from '../../test/playwright/index.js';
+import { expect, test } from '@microsoft/fast-test-harness';
 import type { Tab } from '../tab/tab.js';
 import type { Tablist } from './tablist.js';
 import { TablistAppearance, TablistSize } from './tablist.options.js';
@@ -33,6 +33,8 @@ test.describe('Tablist', () => {
   test('should have reflect disabled attribute on control', async ({ fastPage }) => {
     const { element } = fastPage;
 
+    await fastPage.setTemplate();
+
     await expect(element).not.toHaveAttribute('disabled');
 
     await element.evaluate((node: Tablist) => {
@@ -45,6 +47,8 @@ test.describe('Tablist', () => {
   test('should set aria-disabled on individual tabs when tablist is disabled', async ({ fastPage }) => {
     const { element } = fastPage;
     const tabs = element.locator('fluent-tab');
+
+    await fastPage.setTemplate();
 
     // Initially tabs should not have aria-disabled
     await expect(tabs.nth(0)).not.toHaveAttribute('aria-disabled');
@@ -75,7 +79,9 @@ test.describe('Tablist', () => {
   test('should have role of `tablist`', async ({ fastPage }) => {
     const { element } = fastPage;
 
-    await expect(element).toHaveAttribute('role', 'tablist');
+    await fastPage.setTemplate();
+
+    await expect(element).toHaveJSProperty('elementInternals.role', 'tablist');
   });
 
   test('should set a default orientation value of `horizontal` when `orientation` is not provided', async ({
@@ -83,12 +89,16 @@ test.describe('Tablist', () => {
   }) => {
     const { element } = fastPage;
 
+    await fastPage.setTemplate();
+
     await expect(element).toHaveJSProperty('orientation', 'horizontal');
   });
 
   test('should set an `id` attribute on the active tab when an `id` is provided', async ({ fastPage }) => {
     const { element } = fastPage;
     const tabs = element.locator('fluent-tab');
+
+    await fastPage.setTemplate();
 
     const tabCount = await tabs.count();
 
@@ -110,6 +120,8 @@ test.describe('Tablist', () => {
       const { element } = fastPage;
       const tabs = element.locator('fluent-tab');
 
+      await fastPage.setTemplate();
+
       const tabCount = await tabs.count();
 
       for (let i = 0; i < tabCount; i++) {
@@ -130,6 +142,8 @@ test.describe('Tablist', () => {
       const { element } = fastPage;
       const tabs = element.locator('fluent-tab');
 
+      await fastPage.setTemplate();
+
       await expect(tabs.nth(0)).toHaveAttribute('aria-selected', 'true');
     });
   });
@@ -142,6 +156,8 @@ test.describe('Tablist', () => {
       const tabs = element.locator('fluent-tab');
 
       const secondTab = tabs.nth(1);
+
+      await fastPage.setTemplate();
 
       const secondTabId = await secondTab.getAttribute('id');
 
@@ -157,6 +173,8 @@ test.describe('Tablist', () => {
     }) => {
       const { element } = fastPage;
       const tabs = element.locator('fluent-tab');
+
+      await fastPage.setTemplate();
 
       await expect(tabs.nth(0)).toHaveAttribute('aria-selected', 'true');
 
@@ -175,9 +193,11 @@ test.describe('Tablist', () => {
   test('should set the `appearance` property to match the `appearance` attribute', async ({ fastPage }) => {
     const { element } = fastPage;
 
+    await fastPage.setTemplate();
+
     for (const appearance of Object.values(TablistAppearance)) {
       await test.step(appearance, async () => {
-        await fastPage.setTemplate({ attributes: { appearance } });
+        await fastPage.updateTemplate(element, { attributes: { appearance } });
 
         await expect(element).toHaveJSProperty('appearance', appearance);
 
@@ -189,9 +209,11 @@ test.describe('Tablist', () => {
   test('should set the `size` property to match the `size` attribute', async ({ fastPage }) => {
     const { element } = fastPage;
 
+    await fastPage.setTemplate();
+
     for (const size of Object.values(TablistSize)) {
       await test.step(size, async () => {
-        await fastPage.setTemplate({ attributes: { size } });
+        await fastPage.updateTemplate(element, { attributes: { size } });
 
         await expect(element).toHaveJSProperty('size', size);
 
@@ -364,15 +386,15 @@ test.describe('Tablist', () => {
   test('should associate panel elements with `aria-controls` attributes', async ({ fastPage, page }) => {
     const { element } = fastPage;
     await fastPage.setTemplate(`
-          <fluent-tablist>
-              <fluent-tab aria-controls="panel1">Tab one</fluent-tab>
-              <fluent-tab aria-controls="panel2">Tab two</fluent-tab>
-              <fluent-tab aria-controls="panel3">Tab three</fluent-tab>
-          </fluent-tablist>
-          <div id="panel1">Panel one</div>
-          <div id="panel2">Panel two</div>
-          <div id="panel3">Panel three</div>
-      `);
+      <fluent-tablist>
+        <fluent-tab aria-controls="panel1">Tab one</fluent-tab>
+        <fluent-tab aria-controls="panel2">Tab two</fluent-tab>
+        <fluent-tab aria-controls="panel3">Tab three</fluent-tab>
+      </fluent-tablist>
+      <div id="panel1">Panel one</div>
+      <div id="panel2">Panel two</div>
+      <div id="panel3">Panel three</div>
+    `);
 
     const tabs = element.getByRole('tab');
     const firstTab = tabs.nth(0);

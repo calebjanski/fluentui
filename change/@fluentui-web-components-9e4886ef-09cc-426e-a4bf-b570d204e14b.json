@@ -1,0 +1,7 @@
+{
+  "type": "prerelease",
+  "comment": "feat: migrate test infrastructure to @microsoft/fast-test-harness with SSR/DSD support",
+  "packageName": "@fluentui/web-components",
+  "email": "863023+radium-v@users.noreply.github.com",
+  "dependentChangeType": "patch"
+}

@@ -1,4 +1,4 @@
-import { expect, test } from '../../test/playwright/index.js';
+import { expect, test } from '@microsoft/fast-test-harness';
 import type { Radio } from '../radio/index.js';
 import type { RadioGroup } from './radio-group.js';
 

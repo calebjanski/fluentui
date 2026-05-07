@@ -1,9 +1,10 @@
-import { expect, test } from '../../test/playwright/index.js';
+import { expect, test } from '@microsoft/fast-test-harness';
 
 test.describe('Accordion', () => {
   test.use({
     innerHTML: 'Hello, World!',
     tagName: 'fluent-accordion',
+    waitFor: ['fluent-accordion-item'],
   });
 
   test('should create with document.createElement()', async ({ page, fastPage }) => {
@@ -437,7 +438,7 @@ test.describe('Accordion', () => {
         </fluent-accordion-item>
         <fluent-accordion-item>
           <div slot="heading">Accordion Item 2 Heading</div>
-          <fluent-checkbox>A checkbox as content</fluent-checkbox>
+          <input type="checkbox" />A checkbox as content
         </fluent-accordion-item>
       `,
     });
@@ -450,7 +451,7 @@ test.describe('Accordion', () => {
 
     await expect(item).toHaveAttribute('expanded');
 
-    const checkbox = item.locator('fluent-checkbox');
+    const checkbox = item.locator('input[type="checkbox"]');
 
     await checkbox.click();
 

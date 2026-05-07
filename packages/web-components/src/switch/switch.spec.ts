@@ -1,8 +1,10 @@
-import { expect, test } from '../../test/playwright/index.js';
+import { expect, test } from '@microsoft/fast-test-harness';
 import type { Switch } from './switch.js';
 
 test.describe('Switch', () => {
-  test.use({ tagName: 'fluent-switch' });
+  test.use({
+    tagName: 'fluent-switch',
+  });
 
   test('should create with document.createElement()', async ({ page, fastPage }) => {
     await fastPage.setTemplate();
@@ -23,11 +25,15 @@ test.describe('Switch', () => {
   test('should have a role of `switch`', async ({ fastPage }) => {
     const { element } = fastPage;
 
+    await fastPage.setTemplate();
+
     await expect(element).toHaveJSProperty('elementInternals.role', 'switch');
   });
 
   test('should set the `ariaChecked` property to `false` when `checked` is not defined', async ({ fastPage }) => {
     const { element } = fastPage;
+
+    await fastPage.setTemplate();
 
     await expect(element).not.toHaveAttribute('checked');
 
@@ -51,6 +57,8 @@ test.describe('Switch', () => {
   test('should NOT set a default `aria-required` value when `required` is not defined', async ({ fastPage }) => {
     const { element } = fastPage;
 
+    await fastPage.setTemplate();
+
     await expect(element).not.toHaveAttribute('required');
 
     await expect(element).not.toHaveAttribute('aria-required');
@@ -58,6 +66,8 @@ test.describe('Switch', () => {
 
   test('should be focusable by default', async ({ fastPage }) => {
     const { element } = fastPage;
+
+    await fastPage.setTemplate();
 
     await element.focus();
 
@@ -77,6 +87,8 @@ test.describe('Switch', () => {
   test('should initialize to the initial value if no `value` property is set', async ({ fastPage }) => {
     const { element } = fastPage;
 
+    await fastPage.setTemplate();
+
     await expect(element).toHaveJSProperty('value', 'on');
   });
 
@@ -90,6 +102,8 @@ test.describe('Switch', () => {
 
   test('should initialize to the provided `value` attribute when set post-connection', async ({ fastPage }) => {
     const { element } = fastPage;
+
+    await fastPage.setTemplate();
 
     const expectedValue = 'foobar';
 

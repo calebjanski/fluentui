@@ -1,4 +1,4 @@
-import { expect, test } from '../../test/playwright/index.js';
+import { expect, test } from '@microsoft/fast-test-harness';
 import type { Drawer } from './drawer.js';
 import { DrawerPosition } from './drawer.options.js';
 import { DrawerSize, DrawerType } from './drawer.options.js';
@@ -6,6 +6,12 @@ import { DrawerSize, DrawerType } from './drawer.options.js';
 test.describe('Drawer', () => {
   test.use({
     tagName: 'fluent-drawer',
+    innerHTML: `
+      <fluent-drawer-body>
+        <div id="content">Fluent Drawer Content</div>
+      </fluent-drawer-body>
+    `,
+    waitFor: ['fluent-drawer-body'],
   });
 
   for (const type of Object.values(DrawerType)) {
@@ -38,9 +44,11 @@ test.describe('Drawer', () => {
   test('should set the `size` property to match the `size` attribute', async ({ fastPage }) => {
     const { element } = fastPage;
 
+    await fastPage.setTemplate();
+
     for (const size of Object.values(DrawerSize)) {
       await test.step(`should set the \`size\` property to \`${size}\``, async () => {
-        await fastPage.setTemplate({ attributes: { size } });
+        await fastPage.updateTemplate(element, { attributes: { size } });
 
         await expect(element).toHaveAttribute('size', size);
 
@@ -52,9 +60,11 @@ test.describe('Drawer', () => {
   test('should set the `position` property to match the `position` attribute', async ({ fastPage }) => {
     const { element } = fastPage;
 
+    await fastPage.setTemplate();
+
     for (const position of Object.values(DrawerPosition)) {
       await test.step(`should set the \`position\` property to \`${position}\``, async () => {
-        await fastPage.setTemplate({ attributes: { position } });
+        await fastPage.updateTemplate(element, { attributes: { position } });
 
         await expect(element).toHaveAttribute('position', position);
 
@@ -122,6 +132,8 @@ test.describe('Drawer', () => {
   test('should emit a `toggle` event when the `show` method is called', async ({ fastPage }) => {
     const { element } = fastPage;
 
+    await fastPage.setTemplate();
+
     const wasOpened = element.evaluate(
       node => new Promise(resolve => node.addEventListener('toggle', () => resolve(true))),
     );
@@ -136,6 +148,8 @@ test.describe('Drawer', () => {
   test('should emit a `beforetoggle` event before open property changes', async ({ fastPage }) => {
     const { element } = fastPage;
 
+    await fastPage.setTemplate();
+
     const wasOpened = element.evaluate(
       node => new Promise(resolve => node.addEventListener('beforetoggle', () => resolve(true))),
     );
@@ -149,6 +163,8 @@ test.describe('Drawer', () => {
 
   test('should emit a `cancel` event when a `cancel` event is invoked on the document', async ({ fastPage }) => {
     const { element } = fastPage;
+
+    await fastPage.setTemplate();
 
     await element.evaluate((node: Drawer) => {
       node.show();
@@ -171,13 +187,13 @@ test.describe('Drawer', () => {
     const content = element.locator('#content');
 
     await fastPage.setTemplate(/* html */ `
-        <fluent-drawer>
-          <fluent-drawer-body>
-              <fluent-button slot="close">Close</fluent-button>
-              <div id="content">content</div>
-          </fluent-drawer-body>
-        </fluent-drawer>
-      `);
+      <fluent-drawer>
+        <fluent-drawer-body>
+            <fluent-button slot="close">Close</fluent-button>
+            <div id="content">content</div>
+        </fluent-drawer-body>
+      </fluent-drawer>
+    `);
 
     await element.evaluate((node: Drawer) => {
       node.show();

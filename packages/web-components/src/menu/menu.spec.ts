@@ -1,4 +1,4 @@
-import { expect, test } from '../../test/playwright/index.js';
+import { expect, test } from '@microsoft/fast-test-harness';
 
 test.describe('Menu', () => {
   test.use({
@@ -35,6 +35,8 @@ test.describe('Menu', () => {
     const { element } = fastPage;
     const menuList = element.locator('fluent-menu-list');
 
+    await fastPage.setTemplate();
+
     await expect(menuList).toBeHidden();
   });
 
@@ -42,6 +44,8 @@ test.describe('Menu', () => {
     const { element } = fastPage;
     const menuButton = element.locator('fluent-menu-button');
     const menuList = element.locator('fluent-menu-list');
+
+    await fastPage.setTemplate();
 
     await menuButton.click();
 
@@ -52,6 +56,8 @@ test.describe('Menu', () => {
     const { element } = fastPage;
     const menuButton = element.locator('fluent-menu-button');
     const menuList = element.locator('fluent-menu-list');
+
+    await fastPage.setTemplate();
 
     await menuButton.click();
 
@@ -68,6 +74,8 @@ test.describe('Menu', () => {
     const menuList = element.locator('fluent-menu-list');
     const menuItems = menuList.locator('fluent-menu-item');
 
+    await fastPage.setTemplate();
+
     await menuButton.click();
 
     await expect(menuList).toBeVisible();
@@ -82,6 +90,8 @@ test.describe('Menu', () => {
     const menuButton = element.locator('fluent-menu-button');
     const menuList = element.locator('fluent-menu-list');
     const menuItems = menuList.locator('fluent-menu-item');
+
+    await fastPage.setTemplate();
 
     await menuButton.click();
 
@@ -100,11 +110,13 @@ test.describe('Menu', () => {
     const menuList = element.locator('fluent-menu-list');
     const menuItems = menuList.locator('fluent-menu-item');
 
+    await fastPage.setTemplate();
+
     await menuButton.click();
 
     await expect(menuList).toBeVisible();
 
-    await menuItems.first().focus();
+    await expect(menuItems.first()).toBeFocused();
 
     await page.keyboard.press('Escape');
 
@@ -115,6 +127,8 @@ test.describe('Menu', () => {
     const { element } = fastPage;
     const menuButton = element.locator('fluent-menu-button');
     const menuList = element.locator('fluent-menu-list');
+
+    await fastPage.setTemplate();
 
     await menuButton.click();
 
@@ -129,10 +143,15 @@ test.describe('Menu', () => {
     const { element } = fastPage;
     const menuButton = element.locator('fluent-menu-button');
     const menuList = element.locator('fluent-menu-list');
+    const menuItems = menuList.locator('fluent-menu-item');
+
+    await fastPage.setTemplate();
 
     await menuButton.click();
 
     await expect(menuList).toBeVisible();
+
+    await expect(menuItems.first()).toBeFocused();
 
     await page.keyboard.press('Escape');
 
@@ -144,6 +163,8 @@ test.describe('Menu', () => {
     const menuButton = element.locator('fluent-menu-button');
     const menuList = element.locator('fluent-menu-list');
     const menuItems = element.locator('fluent-menu-item');
+
+    await fastPage.setTemplate();
 
     await menuButton.click();
 
@@ -159,6 +180,8 @@ test.describe('Menu', () => {
     const { element } = fastPage;
     const menuButton = element.locator('fluent-menu-button');
     const menuList = element.locator('fluent-menu-list');
+
+    await fastPage.setTemplate();
 
     await expect(menuList).toBeHidden();
 
@@ -186,9 +209,14 @@ test.describe('Menu', () => {
     const menuButton = element.locator('fluent-menu-button');
     const menuList = element.locator('fluent-menu-list');
 
+    await fastPage.setTemplate();
+
     await expect(menuList).toBeHidden();
 
-    await menuButton.click({ button: 'right' });
+    await menuButton.evaluate(node => {
+      node.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true }));
+    });
+
     await expect(menuList).toBeHidden();
   });
 
@@ -201,7 +229,9 @@ test.describe('Menu', () => {
 
     await expect(menuList).toBeHidden();
 
-    await menuButton.click({ button: 'right' });
+    await menuButton.evaluate(node => {
+      node.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true }));
+    });
 
     await expect(menuList).toBeVisible();
   });
