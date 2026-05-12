@@ -182,17 +182,21 @@
   place-items: center;
   width: 16px;
   height: 16px;
-  color: var(--accent);
-  opacity: 0;
-  transition: opacity var(--duration-fast) var(--ease-standard);
+  border-radius: var(--radius-pill);
+  border: var(--stroke-thin) solid var(--border-strong);
+  background: transparent;
+  color: transparent;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  transition: background var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
 }
 
 .item[aria-checked='true'] .checkmark {
-  opacity: 1;
-}
-
-.item[aria-checked='true'] {
+  border-color: var(--accent);
   background: var(--accent-soft);
+  color: var(--accent);
 }
 
 /* Switch indicator — slider track + knob */
@@ -256,9 +260,9 @@
 
 .splitSecondary {
   flex: 0 0 auto;
+  max-width: 50px;
+  justify-content: center;
   padding-inline: var(--space-2);
   border-top-left-radius: 0;
   border-bottom-left-radius: 0;
-  display: grid;
-  place-items: center;
 }
