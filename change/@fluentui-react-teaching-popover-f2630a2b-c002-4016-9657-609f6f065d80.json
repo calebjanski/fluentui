@@ -1,0 +1,7 @@
+{
+  "type": "patch",
+  "comment": "feat: re-export TeachingPopoverCarouselContextValues and NavButtonRenderFunction types from the package barrel",
+  "packageName": "@fluentui/react-teaching-popover",
+  "email": "viktorgenaev@microsoft.com",
+  "dependentChangeType": "patch"
+}

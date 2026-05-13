@@ -55,6 +55,7 @@
     "@fluentui/react-switch": "^9.7.2",
     "@fluentui/react-tabs": "^9.12.1",
     "@fluentui/react-tabster": "^9.26.14",
+    "@fluentui/react-teaching-popover": "^9.6.21",
     "@fluentui/react-tags": "^9.8.1",
     "@fluentui/react-textarea": "^9.7.2",
     "@fluentui/react-toolbar": "^9.8.0",
@@ -254,6 +255,12 @@
       "node": "./lib-commonjs/tab-list.js",
       "import": "./lib/tab-list.js",
       "require": "./lib-commonjs/tab-list.js"
+    },
+    "./teaching-popover": {
+      "types": "./dist/teaching-popover.d.ts",
+      "node": "./lib-commonjs/teaching-popover.js",
+      "import": "./lib/teaching-popover.js",
+      "require": "./lib-commonjs/teaching-popover.js"
     },
     "./textarea": {
       "types": "./dist/textarea.d.ts",

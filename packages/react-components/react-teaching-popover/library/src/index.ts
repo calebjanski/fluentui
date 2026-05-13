@@ -43,6 +43,7 @@ export {
   useTeachingPopoverCarouselContextValues_unstable,
 } from './TeachingPopoverCarousel';
 export type {
+  TeachingPopoverCarouselContextValues,
   TeachingPopoverCarouselProps,
   TeachingPopoverCarouselSlots,
   TeachingPopoverCarouselState,
@@ -67,6 +68,7 @@ export {
   useTeachingPopoverCarouselNav_unstable,
 } from './TeachingPopoverCarouselNav';
 export type {
+  NavButtonRenderFunction,
   TeachingPopoverCarouselNavProps,
   TeachingPopoverCarouselNavSlots,
   TeachingPopoverCarouselNavState,

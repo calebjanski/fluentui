@@ -27,6 +27,9 @@ import * as React_2 from 'react';
 import type { Slot } from '@fluentui/react-utilities';
 import type { SlotClassNames } from '@fluentui/react-utilities';
 
+// @public (undocumented)
+export type NavButtonRenderFunction = (value: string) => React_2.ReactNode;
+
 // @public
 export const renderTeachingPopover_unstable: (state: PopoverState, contextValues?: PopoverContextValues) => JSXElement;
 
@@ -122,6 +125,11 @@ export type TeachingPopoverCarouselCardState = ComponentState<TeachingPopoverCar
 
 // @public (undocumented)
 export const teachingPopoverCarouselClassNames: SlotClassNames<TeachingPopoverCarouselSlots>;
+
+// @public
+export type TeachingPopoverCarouselContextValues = {
+    carousel: CarouselContextValue;
+};
 
 // @public
 export const TeachingPopoverCarouselFooter: ForwardRefComponent<TeachingPopoverCarouselFooterProps>;
