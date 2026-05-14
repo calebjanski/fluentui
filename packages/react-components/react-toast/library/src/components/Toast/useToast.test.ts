@@ -1,6 +1,6 @@
 import { renderHook } from '@testing-library/react-hooks';
 import * as React from 'react';
-import { useToast_unstable } from './useToast';
+import { useToast_unstable, useToastBase_unstable } from './useToast';
 import { ToastContainerContextProvider } from '../../contexts/toastContainerContext';
 import type { ToastContainerContextValue } from '../../contexts/toastContainerContext';
 
@@ -76,5 +76,13 @@ describe('useToast_unstable', () => {
     });
     expect(result.current.root.className).toBe('custom-class');
     expect(result.current.root['aria-label']).toBe('toast');
+  });
+});
+
+describe('useToastBase_unstable', () => {
+  it('does not include backgroundAppearance in returned state (design-only state lives in useToast_unstable)', () => {
+    const ref = React.createRef<HTMLElement>();
+    const { result } = renderHook(() => useToastBase_unstable({}, ref), { wrapper: makeWrapper() });
+    expect((result.current as { backgroundAppearance?: unknown }).backgroundAppearance).toBeUndefined();
   });
 });

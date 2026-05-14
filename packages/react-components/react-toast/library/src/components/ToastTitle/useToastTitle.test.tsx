@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { renderHook } from '@testing-library/react-hooks';
 import { CheckmarkCircleFilled, DiamondDismissFilled, InfoFilled, WarningFilled } from '@fluentui/react-icons';
-import { useToastTitle_unstable } from './useToastTitle';
+import { useToastTitle_unstable, useToastTitleBase_unstable } from './useToastTitle';
 import { ToastContainerContextProvider } from '../../contexts/toastContainerContext';
 import { BackgroundAppearanceProvider } from '@fluentui/react-shared-contexts';
 import type { ToastContainerContextValue } from '../../contexts/toastContainerContext';
@@ -182,5 +182,16 @@ describe('useToastTitle_unstable', () => {
       expect(children).toBeDefined();
       expect((children as React.ReactElement).type).toBe(WarningFilled);
     });
+  });
+});
+
+describe('useToastTitleBase_unstable', () => {
+  it('does not inject the default media icon (design-only behavior lives in useToastTitle_unstable)', () => {
+    const ref = React.createRef<HTMLElement>();
+    const { result } = renderHook(() => useToastTitleBase_unstable({}, ref), {
+      wrapper: makeWrapper({ context: { intent: 'success' } }),
+    });
+    expect(result.current.media).toBeDefined();
+    expect(result.current.media?.children).toBeUndefined();
   });
 });
