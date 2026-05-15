@@ -14,6 +14,7 @@ import * as Image from '@fluentui/react-headless-components-preview/image';
 import * as Input from '@fluentui/react-headless-components-preview/input';
 import * as Label from '@fluentui/react-headless-components-preview/label';
 import * as Link from '@fluentui/react-headless-components-preview/link';
+import * as Menu from '@fluentui/react-headless-components-preview/menu';
 import * as MessageBar from '@fluentui/react-headless-components-preview/message-bar';
 import * as ProgressBar from '@fluentui/react-headless-components-preview/progress-bar';
 import * as Persona from '@fluentui/react-headless-components-preview/persona';
@@ -52,6 +53,7 @@ console.log({
   Input,
   Label,
   Link,
+  Menu,
   MessageBar,
   Persona,
   Popover,
