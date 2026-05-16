@@ -17,11 +17,38 @@ import type { Slot } from '@fluentui/react-utilities';
 import type { SlotClassNames } from '@fluentui/react-utilities';
 import type { TriggerProps } from '@fluentui/react-utilities';
 
+// @public (undocumented)
+export type Announce = (message: string, options: AnnounceOptions) => void;
+
+// @public (undocumented)
+export type AnnounceOptions = {
+    politeness: AriaLivePoliteness;
+};
+
+// @public (undocumented)
+export type AriaLivePoliteness = 'polite' | 'assertive';
+
+// @public (undocumented)
+export interface DispatchToastOptions extends Partial<Omit<ToastOptions, 'toasterId'>> {
+    // (undocumented)
+    root?: Slot<'div'>;
+}
+
+// @public (undocumented)
+export type LiveMessage = {
+    message: string;
+    createdAt: number;
+    politeness: AriaLivePoliteness;
+};
+
 // @public
 export const renderToast_unstable: (state: ToastState, contextValues: ToastContextValues) => JSXElement;
 
 // @public
 export const renderToastBody_unstable: (state: ToastBodyState) => JSXElement;
+
+// @public
+export const renderToastContainer_unstable: (state: ToastContainerState, contextValues: ToastContainerContextValues) => JSXElement;
 
 // @public
 export const renderToaster_unstable: (state: ToasterState) => JSXElement;
@@ -39,7 +66,19 @@ export const renderToastTrigger_unstable: (state: ToastTriggerState) => JSXEleme
 export const Toast: ForwardRefComponent<ToastProps>;
 
 // @public
+export type ToastBaseProps = Omit<ToastProps, 'appearance'>;
+
+// @public
+export type ToastBaseState = Omit<ToastState, 'backgroundAppearance'>;
+
+// @public
 export const ToastBody: ForwardRefComponent<ToastBodyProps>;
+
+// @public
+export type ToastBodyBaseProps = ToastBodyProps;
+
+// @public
+export type ToastBodyBaseState = Omit<ToastBodyState, 'backgroundAppearance'>;
 
 // @public (undocumented)
 export const toastBodyClassNames: SlotClassNames<ToastBodySlots>;
@@ -59,10 +98,44 @@ export type ToastBodyState = ComponentState<ToastBodySlots> & {
 };
 
 // @public (undocumented)
+export interface ToastChangeData extends ToastOptions, Pick<ToastData, 'updateId'> {
+    // (undocumented)
+    status: ToastStatus;
+}
+
+// @public (undocumented)
+export type ToastChangeHandler = (event: null, data: ToastChangeData) => void;
+
+// @public (undocumented)
 export const toastClassNames: SlotClassNames<ToastSlots>;
 
 // @public (undocumented)
 export const toastContainerClassNames: SlotClassNames<ToastContainerSlots>;
+
+// @public (undocumented)
+export const ToastContainerContextProvider: React_2.Provider<ToastContainerContextValue | undefined>;
+
+// @public (undocumented)
+export type ToastContainerContextValue = {
+    close: () => void;
+    intent: ToastIntent | undefined;
+    bodyId: string;
+    titleId: string;
+};
+
+// @public
+export type ToastContainerProps = Omit<ComponentProps<Partial<ToastContainerSlots>>, 'content'> & ToastData & {
+    visible: boolean;
+    announce: Announce;
+    intent: ToastIntent | undefined;
+    tryRestoreFocus: () => void;
+};
+
+// @public (undocumented)
+export type ToastContainerSlots = {
+    root: NonNullable<Slot<'div'>>;
+    timer: NonNullable<Slot<TimerProps>>;
+};
 
 // @public
 export type ToastContainerState = ComponentState<ToastContainerSlots> & Pick<ToastContainerProps, 'remove' | 'close' | 'updateId' | 'visible' | 'intent'> & Pick<ToastContainerContextValue, 'titleId' | 'bodyId'> & {
@@ -76,17 +149,48 @@ export type ToastContainerState = ComponentState<ToastContainerSlots> & Pick<Toa
     }) => void;
 };
 
+// @public (undocumented)
+export interface ToastData<TData = object> extends ToastOptions<TData> {
+    close: () => void;
+    // (undocumented)
+    imperativeRef: React_2.RefObject<ToastImperativeRef | null>;
+    order: number;
+    remove: () => void;
+    updateId: number;
+}
+
 // @public
 export const Toaster: React_2.FC<ToasterProps>;
 
 // @public (undocumented)
 export const toasterClassNames: SlotClassNames<ToasterSlots>;
 
+// @public (undocumented)
+export type ToasterId = string;
+
+// @public (undocumented)
+export interface ToasterOptions extends Pick<ToastOptions, 'position' | 'timeout' | 'pauseOnWindowBlur' | 'pauseOnHover' | 'priority'> {
+    // (undocumented)
+    limit?: number;
+    // (undocumented)
+    offset?: ToastOffset;
+    // (undocumented)
+    shortcuts?: ToasterShortcuts;
+    // (undocumented)
+    toasterId?: ToasterId;
+}
+
 // @public
 export type ToasterProps = Omit<ComponentProps<ToasterSlots>, 'children'> & Partial<ToasterOptions> & Pick<PortalProps, 'mountNode'> & {
     announce?: Announce;
     inline?: boolean;
 };
+
+// @public (undocumented)
+export interface ToasterShortcuts {
+    // (undocumented)
+    focus: (e: KeyboardEvent) => boolean;
+}
 
 // @public (undocumented)
 export type ToasterSlots = {
@@ -121,10 +225,33 @@ export type ToastFooterState = ComponentState<ToastFooterSlots>;
 export type ToastId = string;
 
 // @public (undocumented)
+export type ToastImperativeRef = {
+    focus: () => void;
+    play: () => void;
+    pause: () => void;
+};
+
+// @public (undocumented)
 export type ToastIntent = 'info' | 'success' | 'error' | 'warning';
 
 // @public (undocumented)
 export type ToastOffset = Partial<Record<ToastPosition, ToastOffsetObject>> | ToastOffsetObject;
+
+// @public (undocumented)
+export interface ToastOptions<TData = object> {
+    content: unknown;
+    data: TData;
+    intent?: ToastIntent;
+    onStatusChange: ToastChangeHandler | undefined;
+    pauseOnHover: boolean;
+    pauseOnWindowBlur: boolean;
+    politeness?: ToastPoliteness;
+    position: ToastPosition;
+    priority: number;
+    timeout: number;
+    toasterId: ToasterId | undefined;
+    toastId: ToastId;
+}
 
 // @public (undocumented)
 export type ToastPoliteness = 'assertive' | 'polite';
@@ -153,6 +280,12 @@ export type ToastStatus = 'queued' | 'visible' | 'dismissed' | 'unmounted';
 
 // @public
 export const ToastTitle: ForwardRefComponent<ToastTitleProps>;
+
+// @public
+export type ToastTitleBaseProps = ToastTitleProps;
+
+// @public
+export type ToastTitleBaseState = Omit<ToastTitleState, 'backgroundAppearance'>;
 
 // @public (undocumented)
 export const toastTitleClassNames: SlotClassNames<ToastTitleSlots>;
@@ -188,14 +321,47 @@ export type ToastTriggerState = {
     children: React_2.ReactElement | null;
 };
 
+// @public (undocumented)
+export interface UpdateToastEventDetail extends Partial<ToastOptions>, CommonToastDetail {
+    // (undocumented)
+    toastId: ToastId;
+}
+
+// @public (undocumented)
+export interface UpdateToastOptions extends UpdateToastEventDetail {
+    // (undocumented)
+    root?: Slot<'div'>;
+}
+
 // @public
 export const useToast_unstable: (props: ToastProps, ref: React_2.Ref<HTMLElement>) => ToastState;
+
+// @public
+export function useToastAnnounce(announce: Announce): {
+    announceToast: Announce;
+    toasterRef: React_2.RefCallback<HTMLDivElement>;
+};
+
+// @public
+export const useToastBase_unstable: (props: ToastBaseProps, ref: React_2.Ref<HTMLElement>) => ToastBaseState;
 
 // @public
 export const useToastBody_unstable: (props: ToastBodyProps, ref: React_2.Ref<HTMLElement>) => ToastBodyState;
 
 // @public
+export const useToastBodyBase_unstable: (props: ToastBodyBaseProps, ref: React_2.Ref<HTMLElement>) => ToastBodyBaseState;
+
+// @public
 export const useToastBodyStyles_unstable: (state: ToastBodyState) => ToastBodyState;
+
+// @public
+export const useToastContainer_unstable: (props: ToastContainerProps, ref: React_2.Ref<HTMLElement>) => ToastContainerState;
+
+// @public (undocumented)
+export const useToastContainerContext: () => ToastContainerContextValue;
+
+// @public (undocumented)
+export function useToastContainerContextValues_unstable(state: ToastContainerState): ToastContainerContextValues;
 
 // @public (undocumented)
 export function useToastController(toasterId?: ToasterId): {
@@ -205,6 +371,16 @@ export function useToastController(toasterId?: ToasterId): {
     updateToast: (options: UpdateToastOptions) => void;
     pauseToast: (toastId: ToastId) => void;
     playToast: (toastId: ToastId) => void;
+};
+
+// @public (undocumented)
+export function useToaster<TElement extends HTMLElement = HTMLDivElement>(options?: Partial<ToasterOptions>): {
+    isToastVisible: (toastId: ToastId) => boolean;
+    toastsToRender: Map<ToastPosition, ToastData[]>;
+    pauseAllToasts: () => void;
+    playAllToasts: () => void;
+    tryRestoreFocus: () => void;
+    closeAllToasts: () => void;
 };
 
 // @public
@@ -224,6 +400,9 @@ export const useToastStyles_unstable: (state: ToastState) => ToastState;
 
 // @public
 export const useToastTitle_unstable: (props: ToastTitleProps, ref: React_2.Ref<HTMLElement>) => ToastTitleState;
+
+// @public
+export const useToastTitleBase_unstable: (props: ToastTitleBaseProps, ref: React_2.Ref<HTMLElement>) => ToastTitleBaseState;
 
 // @public
 export const useToastTitleStyles_unstable: (state: ToastTitleState) => ToastTitleState;
